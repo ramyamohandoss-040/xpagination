@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from "react";
 import "./App.css";
 
-const API_URL = "https://geektrust.s3-ap-southeast-1.amazonaws.com/adminui-problem/members.json";
+const API_URL =
+  "https://geektrust.s3-ap-southeast-1.amazonaws.com/adminui-problem/members.json";
 const ROWS_PER_PAGE = 10;
 
 function App() {
@@ -18,13 +19,16 @@ function App() {
       .catch(() => alert("failed to fetch data"));
   }, []);
 
-  const totalPages = Math.ceil(data.length / ROWS_PER_PAGE);
+  const totalPages =
+    data.length > 0 ? Math.ceil(data.length / ROWS_PER_PAGE) : 1;
+
   const startIndex = (currentPage - 1) * ROWS_PER_PAGE;
   const currentRows = data.slice(startIndex, startIndex + ROWS_PER_PAGE);
 
   return (
     <div className="container">
       <h2>Employee Data Table</h2>
+
       <table>
         <thead>
           <tr>
@@ -46,6 +50,7 @@ function App() {
         </tbody>
       </table>
 
+      {/* Pagination Controls */}
       <div className="pagination">
         <button
           onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
@@ -53,7 +58,11 @@ function App() {
         >
           Previous
         </button>
-        <span>{currentPage}</span>
+
+        <span className="page-number">
+          Page {currentPage} of {totalPages}
+        </span>
+
         <button
           onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
           disabled={currentPage === totalPages}
@@ -61,6 +70,7 @@ function App() {
           Next
         </button>
       </div>
+
     </div>
   );
 }
